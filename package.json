@@ -1,0 +1,19 @@
+{
+  "name": "wpnuxt-monorepo",
+  "private": true,
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "infra:up": "node build.mjs && docker compose -f infrastructure/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infrastructure/docker-compose.yml down",
+    "infra:logs": "docker compose -f infrastructure/docker-compose.yml logs -f",
+    "infra:reload-nginx": "docker compose -f infrastructure/docker-compose.yml exec nginx nginx -s reload",
+    "infra:reset": "docker compose -f infrastructure/docker-compose.yml down -v",
+    "frontend:dev": "pnpm --filter frontend run dev",
+    "frontend:build": "pnpm --filter frontend run build"
+  }
+}

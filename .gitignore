@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.nuxt/
+.output/
+dist/
+
+# Environment files
+.env
+*.local
+
+# Docker volumes
+packages/wordpress/data/
+
+# Infrastructure (generierte Dateien – wird per build.mjs erzeugt)
+infrastructure/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

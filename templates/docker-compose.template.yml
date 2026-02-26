@@ -1,0 +1,61 @@
+# ── docker-compose.template.yml ──────────────────────────────────────────────
+# Dieses File wird von build.mjs NICHT verändert – es dient als Vorlage.
+# Docker Compose liest Variablen zur Laufzeit aus der .env-Datei.
+# Generierte Dateien: docker-compose.yml, .env, nginx.conf, uploads.ini
+# Alle Werte mit ${VAR:-default} werden von Docker Compose aus .env befüllt.
+
+services:
+
+  # ── MySQL Datenbank ──────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── WordPress CMS ────────────────────────────────────────────────────────
+  wordpress:
+    image: wordpress:latest
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WORDPRESS_PORT:-8080}:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DEBUG: ${WORDPRESS_DEBUG:-0}
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+
+  # ── nginx Reverse Proxy ──────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    restart: always
+    depends_on:
+      - wordpress
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    extra_hosts:
+      # Ermöglicht nginx, den Nuxt-Dev-Server auf dem Host zu erreichen
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  db_data:
+  wordpress_data:

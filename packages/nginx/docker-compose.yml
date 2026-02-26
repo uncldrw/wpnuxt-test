@@ -1,0 +1,4 @@
+# ⚠️  DEPRECATED – Docker-Konfiguration wurde nach infrastructure/ verlagert.
+# Bitte `pnpm infra:build && pnpm infra:up` im Root oder
+# `node infrastructure/build.mjs && docker compose up` verwenden.
+

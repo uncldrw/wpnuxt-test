@@ -1,0 +1,8 @@
+{
+  "name": "wordpress",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "env:copy": "cp .env.example .env"
+  }
+}
