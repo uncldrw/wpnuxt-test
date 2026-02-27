@@ -1,69 +1,18 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
-  // Wird von `nuxt prepare` / `nuxt dev` generiert und enthält alle
-  // Modul-Augmentierungen. Solange die Datei nicht existiert, greifen
-  // die compilerOptions unten direkt.
-  "extends": "./.nuxt/tsconfig.json",
-  "compilerOptions": {
-    /* ── Sprache & Ziel ──────────────────────────────────────────────── */
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "useDefineForClassFields": true,
-
-    /* ── Strict Mode (vollständig) ───────────────────────────────────── */
-    "strict": true,
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "strictBindCallApply": true,
-    "strictPropertyInitialization": true,
-    "noImplicitAny": true,
-    "noImplicitThis": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "exactOptionalPropertyTypes": true,
-
-    /* ── Interop ─────────────────────────────────────────────────────── */
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-
-    /* ── JSX (Vue/Nuxt) ──────────────────────────────────────────────── */
-    "jsx": "preserve",
-    "jsxImportSource": "vue",
-
-    /* ── Pfade & Output ──────────────────────────────────────────────── */
-    "baseUrl": ".",
-    "paths": {
-      "~/*": ["./*"],
-      "@/*": ["./*"]
+  // https://nuxt.com/docs/guide/concepts/typescript
+  "files": [],
+  "references": [
+    {
+      "path": "./.nuxt/tsconfig.app.json"
     },
-    "noEmit": true,
-    "sourceMap": true,
-
-    /* ── Performance ─────────────────────────────────────────────────── */
-    "skipLibCheck": true,
-    "incremental": true
-  },
-  "include": [
-    ".nuxt/nuxt.d.ts",
-    "types/**/*.d.ts",
-    "**/*.ts",
-    "**/*.vue",
-    "**/*.d.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    ".output",
-    ".nuxt",
-    "coverage"
+    {
+      "path": "./.nuxt/tsconfig.server.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.shared.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.node.json"
+    }
   ]
 }
